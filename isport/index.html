@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="iSport-1, an industrial design concept for a locker-room cold-water recovery appliance by Shreyas Gharat.">
+  <title>iSport-1 · Shreyas Gharat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3f3f3;
+      --ink: #101010;
+      --dark: #0e0e0b;
+      --accent: #fe3e01;
+      --accent-text: #b92d00;
+      --line-light: #d8d8d4;
+      --line-dark: #52524a;
+      --muted: #c4c1b8;
+      --heading: "Work Sans", Arial, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --accent-font: "Bodoni Moda", Georgia, serif;
+      --mono: "DM Mono", monospace;
+      --gutter: clamp(1.25rem, 7.45vw, 9rem);
+      --section-space: clamp(3.5rem, 4.7vw, 6rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+    section { display: block; width: 100%; }
+    img { display: block; width: 100%; }
+    h1, h2, h3, p, figure, dl, dd, ul { margin: 0; }
+    h1, h2, h3 { font-family: var(--heading); font-weight: 500; }
+    h2 { font-size: clamp(2.4rem, 4.5vw, 5.5rem); line-height: 1.02; letter-spacing: -.06em; }
+    h3 { font-size: clamp(1.05rem, 1.24vw, 1.55rem); line-height: 1.14; }
+    a { color: inherit; text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .pad { padding: var(--section-space) var(--gutter); }
+    .dark { background: var(--dark); color: #fff; }
+    .accent { color: var(--accent-text); font-family: var(--accent-font); font-style: italic; font-weight: 500; }
+    .dark .accent, .hero .accent, .lockup .accent { color: var(--accent); }
+    .eyebrow, .meta {
+      font: 400 clamp(.66rem, .72vw, .87rem)/1.4 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: .7em; margin-bottom: 1.05rem; }
+    .eyebrow b { color: var(--accent-text); }
+    .dark .eyebrow b { color: var(--accent); }
+    .eyebrow::after { content: ""; order: 1; width: 3em; height: 1px; background: currentColor; }
+    .eyebrow span { order: 2; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-content: start;
+      min-height: clamp(43rem, 74.64vw, 94rem);
+      padding: clamp(12rem, 25vw, 32rem) var(--gutter) clamp(4rem, 8vw, 10rem);
+      color: #fff;
+      background: #1b2226;
+    }
+    .hero-photo, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-photo { z-index: -2; object-fit: cover; object-position: 49% center; }
+    .hero::after {
+      z-index: -1;
+      content: "";
+      background: linear-gradient(90deg, rgb(0 0 0 / 44%), transparent 66%),
+                  linear-gradient(0deg, rgb(0 0 0 / 46%), transparent 74%);
+    }
+    .hero-content { max-width: 60rem; }
+    .hero h1 { font-size: clamp(3.15rem, 5.8vw, 7rem); line-height: .99; letter-spacing: -.065em; }
+    .hero h1 i { font-weight: 500; }
+    .hero p { max-width: 57ch; margin-top: 1.25rem; }
+    .project-meta { display: grid; grid-template-columns: auto auto auto; gap: 1.25rem 2.3rem; width: fit-content; margin-top: clamp(2rem, 4vw, 5rem); }
+    .project-meta dt { color: #eee; margin-bottom: .25rem; }
+
+    .collage { --seam: 51.4%; position: relative; display: grid; grid-template-columns: var(--seam) 1fr; }
+    .collage img { height: 100%; object-fit: cover; }
+    .collage figure { min-width: 0; height: clamp(12rem, 28.125vw, 38rem); }
+    .collage .collage-product img { object-position: 50% 60%; }
+    .collage .collage-room img { object-position: 50% 40%; }
+    .lockup {
+      position: absolute;
+      inset: 50% auto auto var(--seam);
+      translate: -50% -50%;
+      padding: .1em .22em .16em;
+      color: white;
+      background: #171717;
+      font: 500 clamp(1.8rem, 4.4vw, 5rem)/1 var(--heading);
+      letter-spacing: -.06em;
+      white-space: nowrap;
+    }
+
+    .overview, .journey, .industry, .routines, .cryo { min-height: min(56.25vw, 72rem); }
+    .overview-grid { --overview-gap: clamp(2rem, 7.7vw, 9rem); display: grid; grid-template-columns: 1fr 1fr; gap: var(--overview-gap); align-items: start; margin-top: clamp(2rem, 4vw, 5rem); }
+    .statement h3 { color: var(--accent-text); margin-bottom: .45rem; }
+    .statement p { max-width: 24ch; text-transform: uppercase; font: 400 clamp(1.9rem, 2.85vw, 3.7rem)/1.08 "Bebas Neue", "Arial Narrow", sans-serif; }
+    .overview-copy h2 { max-width: 14ch; }
+    .overview-copy p { max-width: 61ch; margin-top: 1.15rem; }
+    .overview-copy h3 { margin-top: clamp(1.6rem, 3.8vw, 4.4rem); }
+
+    .journey-heading, .industry-main { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1.5rem, 5vw, 6rem); }
+    .journey-heading p { max-width: 55ch; }
+    .journey-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 2vw, 2.4rem); margin-top: clamp(1.65rem, 3vw, 3.6rem); }
+    .journey-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      overflow: hidden;
+      min-height: clamp(19rem, 22vw, 29rem);
+      padding: clamp(.85rem, 1.35vw, 1.6rem);
+      background: #222;
+      color: #fff;
+    }
+    .journey-card img, .journey-card::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .journey-card img { z-index: -2; object-fit: cover; }
+    .journey-card::after { content: ""; z-index: -1; background: linear-gradient(#000b, #0004 75%); }
+    .journey-card p:last-child { font-size: clamp(.88rem, .94vw, 1.13rem); line-height: 1.35; }
+    .curve { margin-top: 1.15rem; }
+    .curve figcaption { display: flex; justify-content: space-between; gap: .5rem; }
+    .curve svg { display: block; width: 100%; height: auto; min-height: 4rem; margin: .5rem 0; overflow: visible; }
+    .curve-labels { position: relative; list-style: none; padding: 0; min-height: 1.4em; }
+    .curve-labels li { position: absolute; left: var(--marker); translate: -50% 0; white-space: nowrap; }
+
+    .industry, .routines { display: grid; align-content: start; }
+    .industry-main { align-items: end; }
+    .industry h2 { max-width: 13ch; }
+    .stats { display: flex; flex-wrap: wrap; gap: clamp(1.25rem, 4.3vw, 5rem); margin-top: clamp(2rem, 3.4vw, 4rem); }
+    .stats div { width: min(100%, 17ch); border-top: 1px solid var(--line-dark); padding-top: .45rem; }
+    .stats dt { font-size: clamp(2.8rem, 5.7vw, 6.75rem); letter-spacing: -.075em; line-height: 1.03; white-space: nowrap; }
+    .stats dd { margin-top: .5rem; }
+    .industry-copy { max-width: 53ch; color: var(--muted); }
+    .leagues { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; margin-top: clamp(3.5rem, 9vw, 10rem); border: 1px solid var(--line-dark); }
+    .leagues li { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: .35rem; min-width: 0; padding: 2.9rem clamp(.65rem, 2.5vw, 3rem) 1.15rem; }
+    .leagues li + li { border-left: 1px solid var(--line-dark); }
+    .leagues img { position: absolute; top: -1.65rem; left: clamp(.65rem, 2.5vw, 3rem); width: 3.35rem; height: 3.35rem; object-fit: contain; object-position: left center; }
+    .leagues h3 { font-size: clamp(1.15rem, 2.2vw, 2.7rem); }
+    .league-name { font-size: .92rem; line-height: 1.26; }
+    .league-count { color: #ff794e; }
+
+    .routine-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 6rem); margin-top: clamp(2.6rem, 10vw, 12rem); }
+    .routine img { width: clamp(4.2rem, 8vw, 9.55rem); height: auto; }
+    .routine h3 { max-width: 18ch; }
+    .routine h3::after { content: ""; display: block; width: 2.6rem; height: 1px; background: var(--accent); margin: .7rem 0; }
+    .routine p { color: var(--muted); max-width: 29ch; }
+
+    .cryo-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2fr); gap: clamp(1rem, 2vw, 2.4rem); margin-top: clamp(2rem, 4vw, 4.8rem); }
+    .cryo-types { display: grid; align-content: start; gap: .5rem; }
+    .cryo-type { padding: clamp(.9rem, 1.4vw, 1.65rem); border: 1px solid transparent; }
+    .cryo-type p { color: var(--muted); margin-top: .6rem; }
+    .cryo-type.selected { border-color: var(--line-dark); }
+    .cryo-type.selected h3 { color: #ff794e; }
+    .other-types { padding-inline: clamp(.9rem, 1.4vw, 1.65rem); }
+    .other-types p { margin-bottom: .6rem; color: var(--muted); }
+    .other-types ul { padding-left: 1rem; }
+    .other-types li + li { margin-top: .35rem; }
+    .phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line-dark); }
+    .phase { display: flex; flex-direction: column; gap: clamp(1rem, 2vw, 2.4rem); padding: clamp(1rem, 2vw, 2.4rem); }
+    .phase + .phase { border-left: 1px solid var(--line-dark); }
+    .phase-label { color: #ff794e; margin-bottom: .45rem; }
+    .phase article { padding-left: 1rem; border-left: 1px solid var(--line-dark); }
+    .phase article p { margin-top: .45rem; color: var(--muted); }
+    .phase .definition { font-style: italic; }
+    .phase-note { margin-top: auto; color: var(--muted); }
+
+    .colorways { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; min-height: 56.25vw; overflow: hidden; background: #dfdce0; }
+    .colorways img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.24); }
+    .features { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.6rem; padding: clamp(1.25rem, 4.5vw, 5rem) 6.5% 0; list-style: none; font-weight: 600; }
+    .features li::before { content: "•"; margin-right: .5em; }
+    .colorways figcaption { grid-row: 3; padding: 1rem 1.25rem clamp(1.25rem, 4.5vw, 5rem); text-align: center; font-size: clamp(.85rem, 1.05vw, 1.2rem); }
+
+    @media (min-width: 1280px) {
+      .slide-line { display: block; white-space: nowrap; }
+      .overview-copy h2, .industry h2, .statement p { max-width: none; }
+      .statement { min-width: 0; }
+      .statement p { width: calc(100% + var(--overview-gap) - 1.5rem); }
+      .project-meta {
+        grid-template-columns: 12.65625vw 7.44792vw auto;
+        column-gap: 0;
+        font-size: clamp(.7rem, .84vw, 1rem);
+      }
+      .project-meta dd { white-space: nowrap; }
+      .project-meta dt { margin-bottom: .8em; }
+    }
+
+    @media (max-width: 1000px) {
+      .journey-cards, .routine-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .leagues li { padding-inline: .7rem; }
+      .leagues img { left: .7rem; }
+      .routine-list { margin-top: 3.5rem; }
+      .colorways { min-height: 62vw; }
+      .colorways img { transform: none; }
+    }
+
+    @media (max-width: 700px) {
+      .hero { min-height: 43rem; align-content: end; padding-top: 13rem; padding-bottom: 2.5rem; }
+      .hero-photo { object-position: 44% center; }
+      .hero::after { background: linear-gradient(0deg, rgb(0 0 0 / 88%), rgb(0 0 0 / 28%) 74%, transparent); }
+      .project-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .collage { --seam: 50%; }
+      .collage figure { height: clamp(8.5rem, 31vw, 13rem); }
+      .overview-grid, .journey-heading, .industry-main, .cryo-grid { grid-template-columns: 1fr; }
+      .overview-grid { margin-top: 1.7rem; }
+      .journey-card { min-height: 19rem; }
+      .industry-copy { margin-top: .5rem; }
+      .leagues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .leagues li { padding: 1rem; }
+      .leagues li + li { border-left: 0; }
+      .leagues li:nth-child(even) { border-left: 1px solid var(--line-dark); }
+      .leagues li:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
+      .leagues img { position: static; width: 2.8rem; height: 2.8rem; }
+      .leagues li:last-child { grid-column: 1 / -1; }
+      .phases { grid-template-columns: 1fr; }
+      .phase + .phase { border-left: 0; border-top: 1px solid var(--line-dark); }
+      .colorways { display: flex; flex-direction: column; }
+      .colorways img { position: static; order: 1; height: auto; z-index: auto; }
+      .features { padding-bottom: 1.2rem; }
+      .colorways figcaption { order: 2; }
+    }
+
+    @media (max-width: 420px) {
+      .hero h1 { font-size: clamp(2.55rem, 10vw, 3.1rem); }
+      .journey-cards { grid-template-columns: 1fr; }
+      .journey-card { min-height: 16rem; }
+      .curve-labels { letter-spacing: .02em; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="assets/locker-room-athlete.webp" width="1376" height="768" alt="A seated athlete uses the iSport-1 appliance in a locker room." fetchpriority="high">
+    <div class="hero-content">
+      <h1 id="hero-title"><span class="slide-line" aria-label="iSport-1">iSport <em class="accent" aria-hidden="true">—1</em></span>
+        <span class="slide-line">A recovery device</span>
+        <span class="slide-line">for the <em class="accent">margin</em></span>
+        <span class="slide-line"><i>that matters.</i></span>
+      </h1>
+      <p>A locker-room cold-water recovery appliance concept designed for athletes to use while they listen to their coach at halftime.</p>
+      <dl class="project-meta">
+        <div><dt class="meta">Role</dt><dd>Research · ID · CAD · CMF</dd></div>
+        <div><dt class="meta">Timeline</dt><dd>10&nbsp;weeks</dd></div>
+        <div><dt class="meta">Tools</dt><dd>Fusion 360 · Rhino · KeyShot</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="collage" aria-label="iSport-1 in the locker room">
+    <figure class="collage-product"><img src="assets/product-front.webp" width="1200" height="896" alt="Front view of a white iSport-1 with a champagne-metal top and two foot wells." loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/treatment-bench.webp" width="1679" height="937" alt="An athlete rests both feet in the appliance while seated on a wooden locker-room bench." loading="lazy" decoding="async"></figure>
+    <figure class="collage-room"><img src="assets/locker-room-athlete.webp" width="1376" height="768" alt="Side view of an athlete seated with both feet in the appliance." loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/locker-room-lineup.webp" width="1439" height="736" alt="Three white appliances lined up beneath a row of blue lockers." loading="lazy" decoding="async"></figure>
+    <p class="lockup" aria-hidden="true">iSport <em class="accent">—1</em></p>
+  </section>
+
+  <section class="overview pad" aria-labelledby="overview-title">
+    <p class="eyebrow"><b>01</b><span>Overview</span></p>
+    <div class="overview-grid">
+      <div class="statement">
+        <h3>Design Statement</h3>
+        <p><span class="slide-line">Localized cryotherapy</span>
+          <span class="slide-line">built into the halftime</span>
+          <span class="slide-line">routine. Cold water for</span>
+          <span class="slide-line">tired legs, without</span>
+          <span class="slide-line">demanding a single extra</span>
+          <span class="slide-line">minute from the player</span>
+          <span class="slide-line">or coach.</span></p>
+      </div>
+      <div class="overview-copy">
+        <h2 id="overview-title"><span class="slide-line">A <em class="accent">recovery tool</em> that</span>
+          <span class="slide-line">earns its place on</span>
+          <span class="slide-line">the bench</span></h2>
+        <p>Cold-water immersion can help ease muscle soreness after hard exercise. At halftime, ice buckets need filling and leave staff to manage temperature and time. iSport-1 is designed to sit on the floor in front of the stall and run while the player listens to the coach.</p>
+        <h3>How it works</h3>
+        <p>Staff switch the unit on before halftime. The player puts both feet in and presses one button. A small display shows the water temperature, the ready status, and a countdown.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey pad" aria-labelledby="journey-title">
+    <p class="eyebrow"><b>02</b><span>Understanding the physical and emotional journey</span></p>
+    <div class="journey-heading">
+      <h2 id="journey-title"><span class="slide-line">Designing around the</span>
+        <span class="slide-line"><em class="accent">routine</em>, not the athlete.</span></h2>
+      <p>Every design decision in iSport-1 is answerable to this map. If a feature couldn’t survive the transition from bench to locker to bench inside five&nbsp;minutes, it was reconsidered.</p>
+    </div>
+    <div class="journey-cards">
+      <article class="journey-card">
+        <img src="assets/journey-bench.webp" width="800" height="1079" alt="Close-up of a soccer player dribbling a ball on a muddy pitch." loading="lazy" decoding="async">
+        <p class="meta">— 01 / Bench</p>
+        <h3>End of first half.</h3>
+        <p>Players put in a burst of physical effort. The whistle blows. Players are animated, focused, and exhausted. The clock to the second whistle has already started.</p>
+      </article>
+      <article class="journey-card">
+        <img src="assets/journey-transit.webp" width="800" height="1079" alt="Soccer player in a red jersey and No. 3 shorts bends forward with hands on knees." loading="lazy" decoding="async">
+        <p class="meta">— 02 / Transit</p>
+        <h3>Walk to the locker.</h3>
+        <p>In the 60–90&nbsp;seconds between the field and the locker room, players are still tracking the score and coming down from the intensity of the first half. A recovery tool that needs setup or explanation loses them at the door.</p>
+      </article>
+      <article class="journey-card">
+        <img src="assets/journey-treatment.webp" width="800" height="1079" alt="Denver Broncos players, including No. 18 Peyton Manning, walk through a stadium tunnel." loading="lazy" decoding="async">
+        <p class="meta">— 03 / Treatment</p>
+        <h3>Cycle runs. Feet in.</h3>
+        <p>The player sits, puts both feet in, and presses start. The display counts down while the player listens to the coach.</p>
+      </article>
+      <article class="journey-card">
+        <img src="assets/journey-reentry.webp" width="800" height="1079" alt="Tottenham’s No. 27 celebrates on the pitch with both arms raised." loading="lazy" decoding="async">
+        <p class="meta">— 04 / Re-entry</p>
+        <h3>Back on the field.</h3>
+        <p>Players head back out for the second half.</p>
+      </article>
+    </div>
+    <figure class="curve">
+      <figcaption class="meta"><span>Emotional curve</span><span>↑ High</span></figcaption>
+      <svg viewBox="0 0 1000 118" preserveAspectRatio="none" role="img" aria-labelledby="curve-title curve-desc">
+        <title id="curve-title">Emotional curve through halftime</title>
+        <desc id="curve-desc">The curve dips from the bench to its lowest point at the locker, then rises through treatment and re-entry.</desc>
+        <path d="M0 1H1000 M0 58H1000 M0 117H1000" fill="none" stroke="#d8d8d4" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M0 55 C44 50 76 50 122 60 S234 97 281 96 C382 101 444 45 540 41 S681 34 744 31 S842 29 900 28 S970 24 1000 21" fill="none" stroke="#fe3e01" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <ellipse cx="122" cy="60" rx="5" ry="4.5" fill="#fe3e01"/>
+        <ellipse cx="281" cy="96" rx="5" ry="4.5" fill="#fe3e01"/>
+        <ellipse cx="540" cy="41" rx="5" ry="4.5" fill="#fe3e01"/>
+        <ellipse cx="900" cy="28" rx="5" ry="4.5" fill="#fe3e01"/>
+      </svg>
+      <ol class="meta curve-labels"><li style="--marker: 12.2%">Bench</li><li style="--marker: 28.1%">Locker</li><li style="--marker: 54%">Treatment</li><li style="--marker: 90%">Re-entry</li></ol>
+    </figure>
+  </section>
+
+  <section class="industry dark pad" aria-labelledby="industry-title">
+    <p class="eyebrow"><b>03</b><span>Industry statistics</span></p>
+    <div class="industry-main">
+      <div>
+        <h2 id="industry-title"><span class="slide-line">An industry that <em class="accent">spends</em></span>
+          <span class="slide-line">to shave tenths of a</span>
+          <span class="slide-line">second.</span></h2>
+        <dl class="stats">
+          <div><dt class="accent">$48B</dt><dd class="meta">Combined annual revenue of major U.S. professional sports leagues, 2023</dd></div>
+          <div><dt class="accent">4,562</dt><dd class="meta">Active pro players across NFL, MLB, NBA, NHL, MLS</dd></div>
+        </dl>
+      </div>
+      <p class="industry-copy">The leagues aren’t short on money or minutes. They’re short on a player’s attention. Anything that demands setup, supervision, or focus during the coach’s talk gets skipped. iSport-1 sidesteps this entirely.</p>
+    </div>
+    <ul class="leagues">
+      <li><img src="assets/logo-nfl.webp" alt="NFL shield" loading="lazy" decoding="async"><h3>NFL</h3><p class="league-name">National Football League</p><p class="meta league-count">32 teams · 53 players per team<br>1,696 total players</p></li>
+      <li><img src="assets/logo-mlb.webp" alt="MLB batter silhouette" loading="lazy" decoding="async"><h3>MLB</h3><p class="league-name">Major League Baseball</p><p class="meta league-count">30 teams · 26 players per team<br>780 total players</p></li>
+      <li><img src="assets/logo-nba.webp" alt="NBA dribbler silhouette" loading="lazy" decoding="async"><h3>NBA</h3><p class="league-name">National Basketball Association</p><p class="meta league-count">30 teams · 15 players per team<br>450 total players</p></li>
+      <li><img src="assets/logo-nhl.webp" alt="NHL shield" loading="lazy" decoding="async"><h3>NHL</h3><p class="league-name">National Hockey League</p><p class="meta league-count">32 teams · 23 players per team<br>736 total players</p></li>
+      <li><img src="assets/logo-mls.webp" alt="MLS shield" loading="lazy" decoding="async"><h3>MLS</h3><p class="league-name">Major League Soccer</p><p class="meta league-count">30 teams · 30 players per team<br>900 total players</p></li>
+    </ul>
+  </section>
+
+  <section class="routines dark pad" aria-labelledby="routines-title">
+    <p class="eyebrow"><b>04</b><span>Current resolution for athletes</span></p>
+    <h2 id="routines-title"><span class="slide-line">Fitness Routines</span></h2>
+    <div class="routine-list">
+      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>Pulsed electromagnetic field therapy</h3><p>It is used to relieve pain and inflammation in bones, muscles, and joints by applying pulsed electromagnetic fields.</p></article>
+      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>High-intensity training</h3><p>The training alternates short periods of intense or explosive exercise with brief recovery periods.</p></article>
+      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>Velocity-based training</h3><p>VBT is a method of prescribing strength training by measuring movement speed.</p></article>
+      <article class="routine"><img src="assets/routine-icon-accent.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>Cryotherapy</h3><p>Cryotherapy uses cold temperatures and is used to address muscle fatigue and soreness.</p></article>
+    </div>
+  </section>
+
+  <section class="cryo dark pad" aria-labelledby="cryo-title">
+    <p class="eyebrow"><b>05</b><span>Understanding cryotherapy</span></p>
+    <h2 id="cryo-title"><span class="slide-line">Types &amp; Effects of Cryotherapy</span></h2>
+    <div class="cryo-grid">
+      <div class="cryo-types">
+        <article class="cryo-type"><h3>Whole-body cryotherapy</h3><p>Exposes the entire body to cold temperatures for a short period. It requires dedicated equipment and setup.</p></article>
+        <article class="cryo-type selected"><h3>Localized cryotherapy</h3><p>Applies cold to specific areas. iSport-1 uses this approach to target the feet and ankles with a compact footprint.</p></article>
+        <div class="other-types"><p>Other forms of cryotherapy</p><ul><li>Cryosurgery</li><li>Cryogenic chambers</li></ul></div>
+      </div>
+      <div class="phases">
+        <div class="phase">
+          <div><p class="meta phase-label">Phase 01 · 0–90&nbsp;sec</p><h3>Vasoconstriction</h3><p class="definition">// The narrowing of blood vessels caused by the contraction of smooth muscles in their walls.</p><p>The concept uses a brief cold exposure at 5–15&nbsp;°C to encourage peripheral blood vessels to narrow.</p></div>
+          <article><h3>Managing inflammation</h3><p>The design explores localized cooling as a way to manage post-exertion discomfort and inflammation.</p></article>
+          <article><h3>Easing pain</h3><p>Temporary relief from soreness is an intended effect of the cooling phase.</p></article>
+        </div>
+        <div class="phase">
+          <div><p class="meta phase-label">Phase 02 · 90–180&nbsp;sec</p><h3>Vasodilation</h3><p class="definition">// The widening of blood vessels—specifically arteries, arterioles, and large veins—caused by the relaxation of smooth muscle cells within their walls.</p><p>The second phase allows the feet to rewarm after cold exposure.</p></div>
+          <article><h3>Supporting recovery</h3><p>The design aims to make a short recovery routine practical at halftime. Research on cold-water immersion suggests it can reduce perceived soreness after intense exercise.</p></article>
+          <p class="phase-note">The timings and effects describe the intended behavior of an academic design concept.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="iSport-1 colorways and features">
+    <figure class="colorways">
+      <ul class="features">
+        <li>Localized cryotherapy</li><li>Built for halftime</li><li>Inclusive sizing</li><li>Customizable to requirements</li><li>One-button use</li>
+      </ul>
+      <img src="assets/colorway-lineup.webp" width="1774" height="887" alt="Four iSport-1 colorways in a neutral studio, from left to right in silver and white, graphite, bronze and black, and copper and white." loading="lazy" decoding="async">
+      <figcaption>Cold-water immersion can reduce muscle soreness after high-intensity exercise. <cite><a href="https://doi.org/10.1007/s40279-022-01644-9">Moore et al., review of 52 studies, <em>Sports Medicine</em>, 2022.</a></cite></figcaption>
+    </figure>
+  </section>
+</main>
+</body>
+</html>
