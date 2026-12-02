@@ -144,7 +144,8 @@
 
     .routine-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 6rem); margin-top: clamp(2.6rem, 10vw, 12rem); }
     .routine img { width: clamp(4.2rem, 8vw, 9.55rem); height: auto; }
-    .routine h3 { max-width: 18ch; }
+    .routine h3 { max-width: 24ch; }
+    @media (min-width: 701px) { .routine h3 .keep { white-space: nowrap; } }
     .routine h3::after { content: ""; display: block; width: 2.6rem; height: 1px; background: var(--accent); margin: .7rem 0; }
     .routine p { color: var(--muted); max-width: 29ch; }
 
@@ -171,7 +172,6 @@
     .colorways img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.24); }
     .features { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.6rem; padding: clamp(1.25rem, 4.5vw, 5rem) 6.5% 0; list-style: none; font-weight: 600; }
     .features li::before { content: "•"; margin-right: .5em; }
-    .colorways figcaption { grid-row: 3; padding: 1rem 1.25rem clamp(1.25rem, 4.5vw, 5rem); text-align: center; font-size: clamp(.85rem, 1.05vw, 1.2rem); }
 
     @media (min-width: 1280px) {
       .slide-line { display: block; white-space: nowrap; }
@@ -216,10 +216,9 @@
       .leagues li:last-child { grid-column: 1 / -1; }
       .phases { grid-template-columns: 1fr; }
       .phase + .phase { border-left: 0; border-top: 1px solid var(--line-dark); }
-      .colorways { display: flex; flex-direction: column; }
+      .colorways { display: flex; flex-direction: column; padding-bottom: 6rem; }
       .colorways img { position: static; order: 1; height: auto; z-index: auto; }
       .features { padding-bottom: 1.2rem; }
-      .colorways figcaption { order: 2; }
     }
 
     @media (max-width: 420px) {
@@ -247,14 +246,6 @@
         <div><dt class="meta">Tools</dt><dd>Fusion 360 · Rhino · KeyShot</dd></div>
       </dl>
     </div>
-  </section>
-
-  <section class="collage" aria-label="iSport-1 in the locker room">
-    <figure class="collage-product"><img src="assets/product-front.webp" width="1200" height="896" alt="Front view of a white iSport-1 with a champagne-metal top and two foot wells." loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/treatment-bench.webp" width="1679" height="937" alt="An athlete rests both feet in the appliance while seated on a wooden locker-room bench." loading="lazy" decoding="async"></figure>
-    <figure class="collage-room"><img src="assets/locker-room-athlete.webp" width="1376" height="768" alt="Side view of an athlete seated with both feet in the appliance." loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/locker-room-lineup.webp" width="1439" height="736" alt="Three white appliances lined up beneath a row of blue lockers." loading="lazy" decoding="async"></figure>
-    <p class="lockup" aria-hidden="true">iSport <em class="accent">—1</em></p>
   </section>
 
   <section class="overview pad" aria-labelledby="overview-title">
@@ -357,9 +348,9 @@
     <p class="eyebrow"><b>04</b><span>Current resolution for athletes</span></p>
     <h2 id="routines-title"><span class="slide-line">Fitness Routines</span></h2>
     <div class="routine-list">
-      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>Pulsed electromagnetic field therapy</h3><p>It is used to relieve pain and inflammation in bones, muscles, and joints by applying pulsed electromagnetic fields.</p></article>
+      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3><span class="keep">Pulsed electromagnetic</span> field therapy</h3><p>It is used to relieve pain and inflammation in bones, muscles, and joints by applying pulsed electromagnetic fields.</p></article>
       <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>High-intensity training</h3><p>The training alternates short periods of intense or explosive exercise with brief recovery periods.</p></article>
-      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>Velocity-based training</h3><p>VBT is a method of prescribing strength training by measuring movement speed.</p></article>
+      <article class="routine"><img src="assets/routine-icon.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3><span class="keep">Velocity-based training</span></h3><p>VBT is a method of prescribing strength training by measuring movement speed.</p></article>
       <article class="routine"><img src="assets/routine-icon-accent.webp" width="306" height="234" alt="" loading="lazy" decoding="async"><h3>Cryotherapy</h3><p>Cryotherapy uses cold temperatures and is used to address muscle fatigue and soreness.</p></article>
     </div>
   </section>
@@ -388,13 +379,20 @@
     </div>
   </section>
 
+  <section class="collage" aria-label="iSport-1 in the locker room">
+    <figure class="collage-product"><img src="assets/product-front.webp" width="1200" height="896" alt="Front view of a white iSport-1 with a champagne-metal top and two foot wells." loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/treatment-bench.webp" width="1679" height="937" alt="An athlete rests both feet in the appliance while seated on a wooden locker-room bench." loading="lazy" decoding="async"></figure>
+    <figure class="collage-room"><img src="assets/locker-room-athlete.webp" width="1376" height="768" alt="Side view of an athlete seated with both feet in the appliance." loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/locker-room-lineup.webp" width="1439" height="736" alt="Three white appliances lined up beneath a row of blue lockers." loading="lazy" decoding="async"></figure>
+    <p class="lockup" aria-hidden="true">iSport <em class="accent">—1</em></p>
+  </section>
+
   <section aria-label="iSport-1 colorways and features">
     <figure class="colorways">
       <ul class="features">
         <li>Localized cryotherapy</li><li>Built for halftime</li><li>Inclusive sizing</li><li>Customizable to requirements</li><li>One-button use</li>
       </ul>
       <img src="assets/colorway-lineup.webp" width="1774" height="887" alt="Four iSport-1 colorways in a neutral studio, from left to right in silver and white, graphite, bronze and black, and copper and white." loading="lazy" decoding="async">
-      <figcaption>Cold-water immersion can reduce muscle soreness after high-intensity exercise. <cite><a href="https://doi.org/10.1007/s40279-022-01644-9">Moore et al., review of 52 studies, <em>Sports Medicine</em>, 2022.</a></cite></figcaption>
     </figure>
   </section>
 </main>

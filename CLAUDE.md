@@ -14,7 +14,8 @@ Portfolio Website/
 ├── about/                 live info page — index.html + assets/
 ├── footer/                live site footer — footer.html, pasted into the Wix Studio HTML embed
 ├── truckola/              live case study — index.html + assets/
-├── isport/                PDF-only project — deck sits directly in the folder, no index.html yet
+├── isport/                live case study (iSport-1) — index.html + assets/
+├── wisecart/              live case study — index.html + assets/
 ├── zero-g/                PDF-only project — deck sits directly in the folder, no index.html yet
 ├── clutch/                PDF-only project — deck sits directly in the folder, no index.html yet
 ├── kinetic/               PDF-only project — deck sits directly in the folder, no index.html yet
@@ -22,6 +23,7 @@ Portfolio Website/
 ├── talk-the-talk/         PDF-only project — deck sits directly in the folder, no index.html yet
 ├── coffee/                PDF-only project — deck sits directly in the folder, no index.html yet
 ├── blood-bank/            PDF-only project — deck sits directly in the folder, no index.html yet
+├── resume/                resume PDF (ShreyasGharat_Resume.pdf), linked from about/ and footer/
 ├── _archive/              old drafts, frozen, never edited — subfolders per project + footer/, ideas/
 └── _raw-assets/           large original photos/videos/exports, organized by project — spark/, landing/, fun/
 ```
@@ -44,10 +46,10 @@ Each project folder's `index.html` is the deployed markup. Case study notes and 
 
 Source: `/home/shreyas/Obsidian/Shared/Portfolio Website/Corrections-2026-11-02.md` ("Portfolio corrections, November 2, 2026"), confirmed by Shreyas. These override any locked section.
 
-- Never use: "patent pending", "16 participants", "15/16 reuse", "tested" (iSport 1), "foot spa", "Performance Boost", "suborbital", "led" for Zero-G (he co-led).
-- Name: "iSport 1" everywhere.
+- Never use: "patent pending", "16 participants", "15/16 reuse", "tested" (iSport-1), "foot spa", "Performance Boost", "suborbital", "led" for Zero-G (he co-led).
+- Name: "iSport-1" everywhere (changed 2026-12-02; was "iSport 1").
 - Spelling: "Avegen", never "Avagen".
-- Hyphen exceptions to the no hyphen rule: "Zero-G" and "co-led".
+- Hyphen exceptions to the no hyphen rule: "Zero-G", "co-led" and "iSport-1".
 
 ## Known gaps (as of 2026-07-02 migration)
 
