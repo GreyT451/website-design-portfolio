@@ -10,7 +10,7 @@ Portfolio Website/
 ├── spark/                 live case study — index.html + assets/
 ├── chef/                  live case study — index.html + assets/
 ├── fun/                   live "Off the Clock" page — index.html + assets/{CAD,Cars,comfy UI,Renders}/
-├── landing/                live home page — index.html + assets/
+├── landing/                live home page — landing-element.js (the live card grid, Wix Custom Element <sg-landing>) + index.html (fallback, not on the site) + assets/
 ├── about/                 live info page — index.html + assets/
 ├── footer/                live site footer — footer.html, pasted into the Wix Studio HTML embed
 ├── truckola/              live case study — index.html + assets/
@@ -41,6 +41,7 @@ Each project folder's `index.html` is the deployed markup. Case study notes and 
 1. **One live `index.html` per project folder, plus its `assets/`.** Edit in place. Never create `v2`, `-new`, `-copy`, or other duplicate files alongside it — if a page needs a new direction, use `_archive/` for the old version once the new one replaces it.
 2. **`_archive/` is read-only history.** Never edit or delete anything inside it. It exists so past drafts and explorations aren't lost, not as a working directory.
 3. **Large originals belong in `_raw-assets/`, never in a live project folder.** A project's `assets/` folder should contain only files its `index.html` actually references. Unreferenced/original photos, videos, `.tif` files, and PDFs go in `_raw-assets/<project>/`.
+4. **`landing/landing-element.js` is the live source for the home page card grid.** It is the `<sg-landing>` Wix Custom Element on the Home page since 2026-12-02, loaded from its github.io address, so pushing a change updates the live site. Make every card change there, and mirror the same change in `landing/index.html`. `landing/index.html` is only the fallback and is not on the site. This is the one exception to rule 1.
 
 ## Nov 2 corrections (portfolio)
 
