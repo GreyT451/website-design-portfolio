@@ -525,7 +525,7 @@
             <!-- 07 Spark -->
             <div class="project-group" data-group="ux">
               <div class="proj-divider"><div class="proj-divider-inner">/ 07 — UX</div></div>
-              <a class="proj-featured" href="https://www.shreyasgharat.com/client-project-spark">
+              <a class="proj-featured" href="https://greyt451.github.io/website-design-portfolio/spark/">
                 <div class="corner tl"></div><div class="corner tr"></div>
                 <div class="corner bl"></div><div class="corner br"></div>
                 <div class="proj-bg" style="background:#111116;">
