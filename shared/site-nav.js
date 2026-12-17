@@ -117,6 +117,11 @@
     }
 
     connectedCallback() {
+      // Inside a frame (an old Wix page that embeds a GitHub page), the host page already
+      // shows the site nav and footer, so this copy stays hidden to avoid a double bar.
+      let framed = false;
+      try { framed = window.self !== window.top; } catch (e) { framed = true; }
+      if (framed && !this.hasAttribute('show-in-frame')) { this.hidden = true; this.style.display = 'none'; return; }
       const page = this.ownerDocument;
       if (page.getElementById('sg-nav-fonts-stylesheet')) return;
       const link = page.createElement('link');

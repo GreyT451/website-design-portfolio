@@ -62,7 +62,7 @@ main {
   display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--gap);
   margin-inline: var(--page-left) var(--page-right); padding-block: 2rem var(--space);
 }
-main > header, .chapters { grid-column: 2; min-width: 0; }
+main > .page-intro, .chapters { grid-column: 2; min-width: 0; }
 .chapters > * { margin-top: var(--space); padding-top: 2rem; border-top: 1px solid var(--edge); }
 .chapters > * > * + *, .group { margin-top: var(--gap); }
 .chapters > * > h2 + .intro, .group > p, .chapter + .intro { margin-top: 1rem; }
@@ -91,7 +91,6 @@ nav a[aria-current] { font-weight: 800; color: var(--ink); text-decoration: unde
 
 /* Brief */
 .folio { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; color: var(--muted); font-size: .9375rem; }
-.folio strong { color: var(--ink); font-size: 1rem; }
 .feature {
   display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
   grid-template-rows: 1fr auto auto 1fr; column-gap: 5%; margin-block: 2rem;
@@ -284,7 +283,6 @@ html:has(dialog[open]) { overflow: hidden; }
     margin-block: var(--site-menu-height) calc(-1 * var(--site-menu-height));
   }
   .folio { font-size: .875rem; gap: .375rem .875rem; }
-  .folio strong { flex-basis: 100%; }
   .feature { display: flex; flex-direction: column; gap: 1.5rem; margin-block: 1.75rem; }
   .story { margin: 0; }
   .cover { width: min(100%, 30rem); gap: 6%; }
@@ -451,8 +449,8 @@ License: OFL-1.1
 </div>
 <p class="sr-only" id="location" role="status" aria-atomic="true"></p>
 <main>
-  <header>
-    <div class="folio"><strong>Shreyas Gharat</strong><span>Truckola Technologies</span><span>Company work, shown with permission</span></div>
+  <section class="page-intro">
+    <div class="folio"><span>Truckola Technologies</span><span>Company work, shown with permission</span></div>
     <div class="feature">
       <div class="nameplate">
         <h1 id="brief" tabindex="-1">Truckola</h1>
@@ -482,7 +480,7 @@ License: OFL-1.1
       <div><dt>Team</dt><dd>With a full-time designer and 3 developers</dd></div>
       <div><dt>Tools</dt><dd>Adobe XD, paper, heuristic evaluation</dd></div>
     </dl>
-  </header>
+  </section>
 
   <nav aria-label="Content">
     <a class="skip" href="#process">Skip the index</a>
@@ -539,10 +537,10 @@ License: OFL-1.1
     </section>
 
     <section aria-labelledby="vendor">
-      <header class="chapter">
+      <div class="chapter">
         <h2 id="vendor" tabindex="-1">Vendor app</h2>
         <p class="audience">Truck owners</p>
-      </header>
+      </div>
       <div>
         <h3>Vendors called the hotline instead of using the app.</h3>
         <p>Vendors had to call Truckola for the full pickup and drop addresses.</p>
@@ -681,10 +679,10 @@ License: OFL-1.1
     </section>
 
     <section aria-labelledby="client">
-      <header class="chapter">
+      <div class="chapter">
         <h2 id="client" tabindex="-1">Client website and navigation</h2>
         <p class="audience">Cargo owners</p>
-      </header>
+      </div>
       <p class="intro">A website is functional in terms of providing all of the information. It does little to further engage with users.</p>
       <figure class="diagram dashboard">
         <div class="media" data-label="Website dashboard"><img loading="lazy" src="./assets/client-dashboard.webp" width="1901" height="805" alt="Dashboard, Ongoing Trips, Pending POD, Pending LR and Delivered on Time"></div>
@@ -810,7 +808,7 @@ License: OFL-1.1
       </div>
     </section>
 
-    <footer>
+    <div class="style-guide">
       <h2 id="style-guide" tabindex="-1">Style guide</h2>
       <div class="report">
         <div>
@@ -838,7 +836,7 @@ License: OFL-1.1
         </figure>
       </div>
       <a class="thesis-book" href="./assets/Shreyas_Gharat_Thesis_Book.pdf" target="_blank" rel="noopener">View thesis book</a>
-    </footer>
+    </div>
   </div>
 </main>
 
