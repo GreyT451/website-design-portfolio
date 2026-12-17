@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="iSport-1, an industrial design concept for a locker-room cold-water recovery appliance by Shreyas Gharat.">
   <title>iSport-1 · Shreyas Gharat</title>
+  <script src="../shared/site-nav.js" defer></script>
+  <script src="../shared/site-footer.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -22,7 +24,8 @@
       --body: "DM Sans", Arial, sans-serif;
       --accent-font: "Bodoni Moda", Georgia, serif;
       --mono: "DM Mono", monospace;
-      --gutter: clamp(1.25rem, 7.45vw, 9rem);
+      --page-left: var(--site-left, 12.64vw);
+      --page-right: var(--site-right, 13.2vw);
       --section-space: clamp(3.5rem, 4.7vw, 6rem);
     }
 
@@ -36,7 +39,14 @@
     h3 { font-size: clamp(1.05rem, 1.24vw, 1.55rem); line-height: 1.14; }
     a { color: inherit; text-underline-offset: .18em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    .pad { padding: var(--section-space) var(--gutter); }
+    @media (width < 48rem) {
+      :root {
+        --page-left: var(--site-left, 27px);
+        --page-right: var(--site-right, 27px);
+      }
+    }
+    .pad, .hero, .features { padding-inline: var(--page-left) var(--page-right); }
+    .pad { padding-block: var(--section-space); }
     .dark { background: var(--dark); color: #fff; }
     .accent { color: var(--accent-text); font-family: var(--accent-font); font-style: italic; font-weight: 500; }
     .dark .accent, .hero .accent, .lockup .accent { color: var(--accent); }
@@ -57,7 +67,7 @@
       display: grid;
       align-content: start;
       min-height: clamp(43rem, 74.64vw, 94rem);
-      padding: clamp(12rem, 25vw, 32rem) var(--gutter) clamp(4rem, 8vw, 10rem);
+      padding-block: clamp(12rem, 25vw, 32rem) clamp(4rem, 8vw, 10rem);
       color: #fff;
       background: #1b2226;
     }
@@ -145,7 +155,7 @@
     .routine-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 6rem); margin-top: clamp(2.6rem, 10vw, 12rem); }
     .routine img { width: clamp(4.2rem, 8vw, 9.55rem); height: auto; }
     .routine h3 { max-width: 24ch; }
-    @media (min-width: 701px) { .routine h3 .keep { white-space: nowrap; } }
+    @media (min-width: 701px) { .routine h3 .keep { display: inline-block; max-width: 100%; } }
     .routine h3::after { content: ""; display: block; width: 2.6rem; height: 1px; background: var(--accent); margin: .7rem 0; }
     .routine p { color: var(--muted); max-width: 29ch; }
 
@@ -170,13 +180,14 @@
 
     .colorways { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; min-height: 56.25vw; overflow: hidden; background: #dfdce0; }
     .colorways img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.24); }
-    .features { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.6rem; padding: clamp(1.25rem, 4.5vw, 5rem) 6.5% 0; list-style: none; font-weight: 600; }
+    .features { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.6rem; padding-top: clamp(1.25rem, 4.5vw, 5rem); list-style: none; font-weight: 600; }
     .features li::before { content: "•"; margin-right: .5em; }
 
     @media (min-width: 1280px) {
       .slide-line { display: block; white-space: nowrap; }
       .overview-copy h2, .industry h2, .statement p { max-width: none; }
       .statement { min-width: 0; }
+      .statement .slide-line { white-space: normal; }
       .statement p { width: calc(100% + var(--overview-gap) - 1.5rem); }
       .project-meta {
         grid-template-columns: 12.65625vw 7.44792vw auto;
@@ -216,7 +227,7 @@
       .leagues li:last-child { grid-column: 1 / -1; }
       .phases { grid-template-columns: 1fr; }
       .phase + .phase { border-left: 0; border-top: 1px solid var(--line-dark); }
-      .colorways { display: flex; flex-direction: column; padding-bottom: 6rem; }
+      .colorways { display: flex; flex-direction: column; min-height: 0; }
       .colorways img { position: static; order: 1; height: auto; z-index: auto; }
       .features { padding-bottom: 1.2rem; }
     }
@@ -230,6 +241,7 @@
   </style>
 </head>
 <body>
+<sg-nav></sg-nav>
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero-photo" src="assets/locker-room-athlete.webp" width="1376" height="768" alt="A seated athlete uses the iSport-1 appliance in a locker room." fetchpriority="high">
@@ -396,5 +408,6 @@
     </figure>
   </section>
 </main>
+<sg-footer></sg-footer>
 </body>
 </html>

@@ -12,9 +12,10 @@ Portfolio Website/
 ├── fun/                   live "Off the Clock" page — index.html + assets/{CAD,Cars,comfy UI,Renders}/
 ├── landing/                live home page — landing-element.js (the live card grid, Wix Custom Element <sg-landing>) + index.html (fallback, not on the site) + assets/
 ├── about/                 live info page — index.html + assets/
-├── footer/                live site footer — footer.html, pasted into the Wix Studio HTML embed
+├── footer/                footer.html — small page that only loads shared/site-footer.js (was a copy pasted into a Wix embed until 2026-12-17)
 ├── truckola/              live case study — index.html + assets/
 ├── isport/                live case study (iSport-1) — index.html + assets/
+├── shared/                site-nav.js (<sg-nav>) and site-footer.js (<sg-footer>): the ONE nav bar and ONE footer, loaded by the GitHub project pages and by Wix as Custom Elements. Edit nav/footer links only here.
 ├── wisecart/              live case study — index.html + assets/
 ├── zero-g/                PDF-only project — deck sits directly in the folder, no index.html yet
 ├── clutch/                PDF-only project — deck sits directly in the folder, no index.html yet
@@ -55,6 +56,10 @@ Source: `/home/shreyas/Obsidian/Shared/Portfolio Website/Corrections-2026-11-02.
 ## Known gaps (as of 2026-07-02 migration)
 
 - ~~`fun/index.html` referenced `assets/CAD/Gun.jpg`~~ — resolved 2026-07-02: the file never existed anywhere in the old tree, so the dead array entry was removed from `fun/index.html`.
+
+## Keep the vault updated (standing rule, Shreyas 2026-12-16)
+
+After every change to the portfolio (a page, the footer, the landing cards, a link, a deploy), update the vault notes in the same session so the next session knows what changed: the project's note in `~/Obsidian/Shared/Portfolio Website/` (for example `truckola-project/Truckola.md`) and the project's entry in `Portfolio-website.md` (status, live URL, commit). This is standing approval to save those updates; no need to ask first. Record what was built and pushed, with dates and commit ids.
 
 ## Version control
 

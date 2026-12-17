@@ -11,6 +11,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truckola | Shreyas Gharat</title>
+<script src="../shared/site-nav.js" defer></script>
+<script src="../shared/site-footer.js" defer></script>
 <style>
 /* A shared text edge for the opening and all twelve destinations. */
 :root {
@@ -20,7 +22,8 @@
   --edge: #dedede;
   --panel: #f5f5f5;
   --red: #d90429;
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --page-left: var(--site-left, 12.64vw);
+  --page-right: var(--site-right, 13.2vw);
   --space: 5rem;
   --gap: 2rem;
   --pad: clamp(1.25rem, 3.2vw, 3rem);
@@ -57,7 +60,7 @@ figcaption { margin-top: .75rem; }
 .lead, blockquote { font-size: clamp(1.375rem, 2.1vw, 1.875rem); letter-spacing: -.02em; line-height: 1.28; font-weight: 700; }
 main {
   display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--gap);
-  width: min(100% - 2 * var(--gutter), 83rem); margin-inline: auto; padding-block: 2rem var(--space);
+  margin-inline: var(--page-left) var(--page-right); padding-block: 2rem var(--space);
 }
 main > header, .chapters { grid-column: 2; min-width: 0; }
 .chapters > * { margin-top: var(--space); padding-top: 2rem; border-top: 1px solid var(--edge); }
@@ -245,10 +248,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .viewer.dragging { cursor: grabbing; }
 @media (max-width: 70rem) {
   :root { --offset: 4.5rem; }
-  main { display: block; max-width: 60rem; padding-top: 1.25rem; }
+  main { display: block; padding-top: 1.25rem; }
   .reading-row {
     position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 1px solid var(--edge);
-    display: flex; align-items: center; justify-content: space-between; padding: .25rem var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; padding: .25rem var(--page-right) .25rem var(--page-left);
     gap: 1rem; font-size: .9375rem; line-height: 1.25; font-weight: 700;
   }
   .reading-row a { flex: none; display: flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }
@@ -269,8 +272,17 @@ html:has(dialog[open]) { overflow: hidden; }
   .feature { column-gap: 4%; }
   .rates figcaption { font-size: 1rem; min-height: 5rem; }
 }
-@media (max-width: 47.99rem) {
-  :root { --space: 3.5rem; --gutter: max(1.125rem, 5.5vw); }
+@media (width < 48rem) {
+  :root {
+    --page-left: var(--site-left, 27px);
+    --page-right: var(--site-right, 27px);
+    --space: 3.5rem;
+    --gutter: var(--page-left);
+  }
+  /* Keep Content below the overlay without shifting the case study. */
+  sg-nav[menu-open] ~ .reading-row {
+    margin-block: var(--site-menu-height) calc(-1 * var(--site-menu-height));
+  }
   .folio { font-size: .875rem; gap: .375rem .875rem; }
   .folio strong { flex-basis: 100%; }
   .feature { display: flex; flex-direction: column; gap: 1.5rem; margin-block: 1.75rem; }
@@ -432,6 +444,7 @@ License: OFL-1.1
 </head>
 <body>
 <a class="skip" href="#brief">Skip to the brief</a>
+<sg-nav></sg-nav>
 <div class="reading-row">
   <span id="reading">Project brief</span>
   <a href="#contents">Content</a>
@@ -1055,5 +1068,6 @@ if (typeof dialog.showModal === 'function') {
   });
 }
 </script>
+<sg-footer></sg-footer>
 </body>
 </html>
