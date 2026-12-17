@@ -49,7 +49,9 @@
     .pad { padding-block: var(--section-space); }
     .dark { background: var(--dark); color: #fff; }
     .accent { color: var(--accent-text); font-family: var(--accent-font); font-style: italic; font-weight: 500; }
-    .dark .accent, .hero .accent, .lockup .accent { color: var(--accent); }
+    .dark .accent, .hero .accent { color: var(--accent); }
+    .product-name { white-space: nowrap; }
+    .product-number { color: var(--accent); margin-inline-start: .06em; letter-spacing: normal; }
     .eyebrow, .meta {
       font: 400 clamp(.66rem, .72vw, .87rem)/1.4 var(--mono);
       letter-spacing: .12em;
@@ -73,6 +75,11 @@
     }
     .hero-photo, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
     .hero-photo { z-index: -2; object-fit: cover; object-position: 49% center; }
+    @media (min-width: 701px) {
+      /* The 1376px photo has about 170px of black on each side. */
+      .hero { overflow: clip; }
+      .hero-photo { inset-inline: -17%; width: 134%; object-position: center; }
+    }
     .hero::after {
       z-index: -1;
       content: "";
@@ -100,7 +107,6 @@
       background: #171717;
       font: 500 clamp(1.8rem, 4.4vw, 5rem)/1 var(--heading);
       letter-spacing: -.06em;
-      white-space: nowrap;
     }
 
     .overview, .journey, .industry, .routines, .cryo { min-height: min(56.25vw, 72rem); }
@@ -246,7 +252,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero-photo" src="assets/locker-room-athlete.webp" width="1376" height="768" alt="A seated athlete uses the iSport-1 appliance in a locker room." fetchpriority="high">
     <div class="hero-content">
-      <h1 id="hero-title"><span class="slide-line" aria-label="iSport-1">iSport <em class="accent" aria-hidden="true">—1</em></span>
+      <h1 id="hero-title"><span class="slide-line product-name">iSport<span class="product-number">-1</span></span>
         <span class="slide-line">A recovery device</span>
         <span class="slide-line">for the <em class="accent">margin</em></span>
         <span class="slide-line"><i>that matters.</i></span>
@@ -396,7 +402,7 @@
     <figure><img src="assets/treatment-bench.webp" width="1679" height="937" alt="An athlete rests both feet in the appliance while seated on a wooden locker-room bench." loading="lazy" decoding="async"></figure>
     <figure class="collage-room"><img src="assets/locker-room-athlete.webp" width="1376" height="768" alt="Side view of an athlete seated with both feet in the appliance." loading="lazy" decoding="async"></figure>
     <figure><img src="assets/locker-room-lineup.webp" width="1439" height="736" alt="Three white appliances lined up beneath a row of blue lockers." loading="lazy" decoding="async"></figure>
-    <p class="lockup" aria-hidden="true">iSport <em class="accent">—1</em></p>
+    <p class="lockup product-name" aria-hidden="true">iSport<span class="product-number">-1</span></p>
   </section>
 
   <section aria-label="iSport-1 colorways and features">

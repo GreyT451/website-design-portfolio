@@ -57,6 +57,10 @@ Source: `/home/shreyas/Obsidian/Shared/Portfolio Website/Corrections-2026-11-02.
 
 - ~~`fun/index.html` referenced `assets/CAD/Gun.jpg`~~ — resolved 2026-07-02: the file never existed anywhere in the old tree, so the dead array entry was removed from `fun/index.html`.
 
+## Small changes: no archive copy (Shreyas 2026-12-17)
+
+Smaller changes, such as spacing and small layout fixes, are edited in the live HTML and pushed directly. No copy goes into `_archive/` and no other local copy of the HTML is kept for them. Git history is the record. Rule 1's archive step still applies when a page is replaced by a new direction or a rebuild.
+
 ## Keep the vault updated (standing rule, Shreyas 2026-12-16)
 
 After every change to the portfolio (a page, the footer, the landing cards, a link, a deploy), update the vault notes in the same session so the next session knows what changed: the project's note in `~/Obsidian/Shared/Portfolio Website/` (for example `truckola-project/Truckola.md`) and the project's entry in `Portfolio-website.md` (status, live URL, commit). This is standing approval to save those updates; no need to ask first. Record what was built and pushed, with dates and commit ids.
