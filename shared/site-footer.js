@@ -30,9 +30,13 @@
           /* ── FOOTER ─────────────────────────────────────────────── */
           footer {
             display: block; width: 100%;
+            padding-block: 74px 37px;
             background: #000;
             color: #ECEAE5;
             position: relative;
+          }
+          @media (width < 48rem) {
+            footer { padding-block: 40px 16px; }
           }
 
           .footer-strip-inner, .footer-email-inner, .footer-grid-inner, .footer-copy-wrap {
@@ -196,7 +200,7 @@
             <div class="footer-grid-inner">
               <div class="footer-col">
                 <div class="footer-col-label">Phone / 01</div>
-                <div class="footer-col-val">+1 (912) 441-6974</div>
+                <div class="footer-col-val">+1(---)--------</div>
               </div>
               <div class="footer-col">
                 <div class="footer-col-label">Based / 02</div>

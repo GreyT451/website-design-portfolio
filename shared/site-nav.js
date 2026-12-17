@@ -37,17 +37,17 @@
             position: relative; z-index: 4;
             display: flex; align-items: center; justify-content: space-between;
             padding-inline: var(--site-left) var(--site-right);
-            background: #121212; color: #fff; font: 400 13px/1.4 Arial, sans-serif;
+            background: #121212; color: #fff; font: 400 13px/1.4 'Inter', Arial, sans-serif;
           }
           .site-nav a { display: flex; align-items: center; color: inherit; text-decoration: none; }
           .site-nav a:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
           .site-nav :focus-visible { outline: 2px solid white; outline-offset: 2px; }
-          .site-brand { gap: 17px; min-height: 48px; font-size: 12.5px; }
+          .site-brand { gap: 17px; min-height: 48px; font-size: 12px; }
           .site-toggle { display: none; }
           #site-links { display: flex; gap: 58px; color: #e9e9e9; letter-spacing: .65px; }
           #site-links a { min-height: 40px; }
           @media ${phone} {
-            .site-brand { min-height: 72px; gap: 23px; font-size: 14px; }
+            .site-brand { min-height: 72px; gap: 23px; }
             .site-toggle {
               display: grid; place-items: center; width: 27px; height: 27px; position: relative;
               border: 0; padding: 0; color: inherit; background: transparent; cursor: pointer;
@@ -114,6 +114,16 @@
         toggle.focus({ preventScroll: true });
         this.setOpen(!this.hasAttribute('menu-open'));
       });
+    }
+
+    connectedCallback() {
+      const page = this.ownerDocument;
+      if (page.getElementById('sg-nav-fonts-stylesheet')) return;
+      const link = page.createElement('link');
+      link.id = 'sg-nav-fonts-stylesheet';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap';
+      page.head.append(link);
     }
 
     disconnectedCallback() {
